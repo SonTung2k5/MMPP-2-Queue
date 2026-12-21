@@ -52,9 +52,6 @@ captured/                                             ảnh slide yêu cầu pro
 ```
 
 ## Lưu ý
-
-- Máy hiện tại (2026-12-21): Ubuntu 22.04 chạy trực tiếp, Python 3.10, g++ 11.4; chưa thấy ns-3, cmake, numpy. Đường dẫn `D:\...` và WSL trong plan/spec là của máy Windows cũ.
-- Thư mục là git repo. Plan ghi repo công khai.
 - `OnOffApplication` của ns-3 phát tốc độ không đổi trong pha ON, không phải MMPP.
 - K gồm cả gói đang phục vụ, nên `DropTailQueue` `MaxSize` = K − 1 gói.
 - Với MMPP, xác suất mất gói P = Σj λj·π(K, j) / λ̄, không phải xác suất hàng đợi đầy.
