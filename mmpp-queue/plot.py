@@ -56,9 +56,9 @@ def _sweep_figure(frame, out_dir, filename, title, x, xlabel,
         _decorate(ax, xlabel, METRICS[metric][2])
         ax.set_xscale(xscale)
         ax.set_xticks(sorted(frame[x].unique()), [f"{v:g}" for v in sorted(frame[x].unique())])
-        ax.set_ylim(bottom=0)
         if metric == "loss" and loss_symlog:
             ax.set_yscale("symlog", linthresh=0.001)
+        ax.set_ylim(bottom=0)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncols=min(3, len(handles)),
                frameon=False)

@@ -297,7 +297,7 @@ main(int argc, char* argv[])
     double rho = 0.8;
     double b = 1.0;
     double tau = 100.0;
-    uint32_t capacity = 20;
+    int64_t capacity = 20;
     uint64_t run = 0;
     uint64_t nPackets = 1000000;
     double traceSeconds = 2.0;
@@ -319,6 +319,11 @@ main(int argc, char* argv[])
     if (capacity < 2)
     {
         std::cerr << "K must be >= 2 (including the packet in service)\n";
+        return 1;
+    }
+    if (capacity > std::numeric_limits<uint32_t>::max())
+    {
+        std::cerr << "K exceeds the queue capacity limit\n";
         return 1;
     }
     if (!std::isfinite(rho) || rho <= 0 || !(b >= 1 && b <= 2) || !std::isfinite(tau) ||

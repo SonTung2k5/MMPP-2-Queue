@@ -21,3 +21,16 @@ def test_parse_output():
     assert row["loss"] == 0.002333
     assert row["K"] == 20
     assert row["sent"] == row["dropped"] + row["received"]
+
+
+def test_run_point_accepts_rounded_parameter_echo(tmp_path, monkeypatch):
+    from subprocess import CompletedProcess
+
+    from run import _simulate
+
+    def run_simulator(*args, **kwargs):
+        return CompletedProcess(args, 0, "0.812345678912346,1,100,20,0,90,0,90,0,0.002,1,7\n")
+
+    monkeypatch.setattr("run.subprocess.run", run_simulator)
+    point = {"rho": 0.8123456789123456, "b": 1, "tau": 100, "K": 20}
+    assert _simulate(tmp_path, point, 0, n_packets=100)["sent"] == 90

@@ -45,3 +45,7 @@ def test_min_buffer():
         assert mmpp_metrics(0.8, b, 100, K - 1).loss > 0.01
     assert min_buffer(0.8, 2, 100) > min_buffer(0.8, 1, 100)
     assert min_buffer(0.8, 2, 100, kmax=20) is None
+
+
+def test_exact_zero_loss_is_unattainable():
+    assert min_buffer(0.3, 1, 100, target=0) is None

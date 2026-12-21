@@ -90,7 +90,9 @@ def _simulate(directory: Path, point: dict, run: int, n_packets: int = 1_000_000
                            f"{result.stderr.strip()}\n{result.stdout.strip()}")
     row = parse_output(result.stdout)
     expected_sent = n_packets - n_packets // 10
-    if (any(row[key] != value for key, value in point.items()) or row["run"] != run
+    # ns-3 prints parameter echoes with 15 significant digits.
+    matches = all(math.isclose(row[key], point[key], rel_tol=5e-15) for key in ("rho", "b", "tau"))
+    if (not matches or row["K"] != point["K"] or row["run"] != run
             or row["sent"] != expected_sent or row["dropped"] + row["received"] != row["sent"]
             or not all(math.isfinite(value) for value in row.values())):
         raise ValueError(f"Invalid ns-3 output for {point}, run={run}: {row}")

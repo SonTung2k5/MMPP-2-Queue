@@ -101,6 +101,9 @@ def min_buffer(rho: float, b: float, tau: float, target: float = 0.01,
     if not 0 <= target <= 1 or kmax < 2:
         raise ValueError("Require 0 <= target <= 1 and kmax >= 2")
     rates = mmpp_rates(rho, b, tau, mu)
+    # Every finite capacity can be reached while arrivals have a positive rate.
+    if target == 0:
+        return None
     # Under a coupling with the same arrivals and potential service events,
     # increasing capacity never increases the total rejected arrivals.
     low, high = 2, kmax + 1
