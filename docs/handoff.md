@@ -1,6 +1,6 @@
 # Handoff: đề tài MMPP-2/M/1/K
 
-Cập nhật ngày 28.12.2026, branch `codex/mmpp-queue`.
+Cập nhật ngày 28.12.2026, branch `main` (đã merge `codex/mmpp-queue`).
 
 ## Đọc theo thứ tự
 
@@ -13,11 +13,11 @@ Cập nhật ngày 28.12.2026, branch `codex/mmpp-queue`.
 
 ## Trạng thái
 
-- Task 1–6 đã làm: code, dữ liệu thô E0–E5, sáu đồ thị.
+- Task 1–6 đã làm: code, dữ liệu thô E0–E5, sáu đồ thị chính và `e5_diagnostic.png`.
 - Task 7 (quyển báo cáo) chưa làm.
 - E2 đã chạy lại với K ∈ {5, 10, 20, 50, 100, 200, 500, 700, 1000}. Kiểm tra loss đã sửa: mất 0 gói khi lý thuyết ≥ 0,1% cho `ok_loss=False`.
 - Theo `notes.md`: trễ đạt 57/57 cấu hình. Mất gói có ba điểm không đạt với 10 lượt, đều ở b = 2: E2 tại K = 500, 700 và E5 tại K = 433. Cả ba còn dưới 5% với 50 lượt độc lập. Khoảng tin cậy tại K = 433 vẫn cắt qua 1%, nên chưa xác nhận được ngưỡng mất gói này bằng mô phỏng.
-- `origin/main` hơn branch này 2 commit, thêm `docs/Review/REVIEW_1.0.md` và `.docx` (rà soát tiến độ). Chưa merge. Đọc bằng `git show origin/main:docs/Review/REVIEW_1.0.md`.
+- Rà soát tiến độ của nhóm: `docs/Review/REVIEW_1.0.md` và `.docx`.
 
 ## Việc còn lại
 
