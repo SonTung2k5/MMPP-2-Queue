@@ -1,6 +1,6 @@
 # Handoff: đề tài MMPP-2/M/1/K
 
-Cập nhật ngày 27.12.2026, branch `codex/mmpp-queue`, viết trên commit `34f10ef`.
+Cập nhật ngày 28.12.2026, branch `codex/mmpp-queue`, viết trên commit `85a8dc1`.
 
 ## Đọc theo thứ tự
 
@@ -17,6 +17,34 @@ Cập nhật ngày 27.12.2026, branch `codex/mmpp-queue`, viết trên commit `3
 - Task 7 (quyển báo cáo) chưa làm.
 - Theo `notes.md`: trễ đạt 45/45 cấu hình. Mất gói chỉ có một điểm không đạt: E5, b = 2, K = 433, lệch 9,75% với 10 lượt, còn 1,71% với 50 lượt độc lập. Khoảng tin cậy vẫn cắt qua 1%, nên chưa xác nhận được ngưỡng mất gói này bằng mô phỏng.
 - `origin/main` hơn branch này 2 commit, thêm `docs/Review/REVIEW_1.0.md` và `.docx` (rà soát tiến độ). Chưa merge. Đọc bằng `git show origin/main:docs/Review/REVIEW_1.0.md`.
+
+## Việc tiếp theo: chạy lại E2 với K lớn hơn (chưa làm)
+
+Lý do: K = 100 chưa phải giới hạn của b = 1,5 và b = 2. Tại K = 100, mất gói còn 0,80% (b = 1,5) và 11,99% (b = 2).
+
+Đề xuất: giữ ρ = 0,8, τ = 100, b ∈ {1, 1,5, 2}, và thử thêm K = 200, 500, 700, 1000. Dải K mới là {5, 10, 20, 50, 100, 200, 500, 700, 1000}.
+
+Cần sửa:
+
+- `mmpp-queue/run.py`: dải K của E2 trong `sweep_points`.
+- `mmpp-queue/test_run.py`: `test_sweep_sizes`, E2 từ 15 thành 27 điểm.
+- `mmpp-queue/README.md`: tổng số lượt từ 432 thành 552.
+- Spec (bảng thí nghiệm, dòng E2) và plan (Task 4): ghi dải K mới.
+- `mmpp-queue/plot.py`: kiểm tra nhãn trục K của `e2_buffer.png`, vì 500, 700, 1000 có thể chồng nhau trên trục log.
+
+Chạy lại (270 lượt, ghi đè `results/raw/E2.csv`):
+
+```bash
+python mmpp-queue/run.py E2 --jobs 8
+python mmpp-queue/analyze.py
+python mmpp-queue/plot.py
+```
+
+Lưu ý khi đọc kết quả:
+
+- Làm mục 1 của "Việc còn lại" trước. K lớn dễ cho ra lượt mất 0 gói.
+- Khi mất gói lý thuyết dưới 0,1%, tiêu chí 5% cho mất gói không áp dụng.
+- Với b = 2 và K lớn, gói mất tập trung thành từng đợt, nên 10 lượt có thể lệch quá 5% như E5 tại K = 433. Khi đó thêm lượt độc lập và ghi nguyên nhân, không nới tiêu chí.
 
 ## Việc còn lại
 
