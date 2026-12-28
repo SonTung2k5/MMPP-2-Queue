@@ -129,7 +129,7 @@ Mở `mmpp-queue/results/summary.csv`. E0 đạt khi cả bảy hàng có
 
 Chạy lại trọn bộ từ đầu bằng một lệnh. Lệnh kiểm tra E0 trước khi
 chuyển sang E1–E5. Với ns-3.47, mỗi cấu hình định lượng có 10 lần
-lặp, tổng cộng 432 lượt kể cả hai trace E4.
+lặp, tổng cộng 552 lượt kể cả hai trace E4.
 
 ```bash
 python mmpp-queue/run.py all --jobs 8
@@ -152,7 +152,8 @@ python mmpp-queue/plot.py
   lần chạy. E4 chỉ có một lượt nên các ô CI để trống.
 - `err_T` và `err_loss` là `|mô phỏng − lý thuyết| / lý thuyết`.
   Cờ đạt dùng ngưỡng 5%. Ô `ok_loss` trống khi mất gói lý thuyết
-  dưới 0,1% hoặc mô phỏng không quan sát được gói mất. CI và cờ sai
+  dưới 0,1%. Trên ngưỡng đó, mô phỏng không quan sát được gói mất
+  thì `ok_loss=False`. CI và cờ sai
   số trả lời hai câu hỏi khác nhau. CI mô tả bất định giữa các lượt,
   còn cờ kiểm tra độ lệch của trung bình so với mốc 5%.
 - `results/figures/` có sáu hình. Điểm và thanh sai số là số đo ns-3,
@@ -172,6 +173,6 @@ sha256sum -c /tmp/mmpp-e4.sha
 ```
 
 Kết quả được tạo bằng ns-3.47 trên Ubuntu 22.04. Xem
-[kết quả đối chiếu và phép thử bổ sung E5](results/notes.md) để biết
-cấu hình vượt mức sai số trong 10 lượt ban đầu và cách chạy lại
+[kết quả đối chiếu và phép thử bổ sung E2, E5](results/notes.md) để biết
+các cấu hình vượt mức sai số trong 10 lượt ban đầu và cách chạy lại
 các lượt độc lập dùng để kiểm tra kết quả đó.
