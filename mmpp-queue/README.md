@@ -155,7 +155,8 @@ python mmpp-queue/plot.py
   dưới 0,1% hoặc mô phỏng không quan sát được gói mất. CI và cờ sai
   số trả lời hai câu hỏi khác nhau. CI mô tả bất định giữa các lượt,
   còn cờ kiểm tra độ lệch của trung bình so với mốc 5%.
-- `results/figures/` có sáu hình. Điểm và thanh sai số là số đo ns-3,
+- `results/figures/` có sáu hình chính và `e5_diagnostic.png`, vẽ từng lượt
+  của E5 cạnh 50 lượt bổ sung trong `raw/E5_diagnostic.csv`. Điểm và thanh sai số là số đo ns-3,
   đường liền là lý thuyết tại các điểm đã quét. Trục mất gói dùng
   phần trăm, trục trễ dùng mili giây. Ở E4, đường ngang gạch đứt là
   giới hạn 19 gói chờ và mỗi bậc là một khoảng giữ nguyên độ dài hàng đợi.

@@ -1,4 +1,4 @@
-"""Generate the six experiment figures from raw CSVs and the summary."""
+"""Generate the experiment figures from raw CSVs and the summary."""
 
 from pathlib import Path
 
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from analyze import summarize
 from run import RAW_DIR, RESULTS
 
 COLORS = {1: "#1c63a5", 1.5: "#8b4ca1", 2: "#ba5520"}
@@ -110,6 +111,39 @@ def _plot_min_buffer(frame, out_dir):
     _save(fig, out_dir, "e5_min_buffer.png")
 
 
+def _plot_min_buffer_diagnostic(paths, out_dir):
+    """Show every E5 run next to the independent runs added for b > 1."""
+    raw = pd.concat([pd.read_csv(path) for path in paths], ignore_index=True)
+    summary = summarize(paths)
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.6), sharey=True, layout="constrained")
+    for ax, b in zip(axes, (1.5, 2)):
+        rows = summary[summary["b"] == b].set_index("name")
+        labels = []
+        for x, name in enumerate(("E5", "E5_diagnostic")):
+            runs = raw[(raw["name"] == name) & (raw["b"] == b)].sort_values("run")
+            row = rows.loc[name]
+            # Spread runs in run order so that equal losses do not overlap.
+            ax.scatter(x + np.linspace(-0.25, 0.1, len(runs)), runs["loss"] * 100, s=18,
+                       color="#1c63a5", alpha=0.45, linewidths=0,
+                       label="Từng lượt ns-3" if x == 0 else None)
+            ax.errorbar(x + 0.25, row["loss_mean"] * 100, yerr=row["loss_ci"] * 100, fmt="o",
+                        color="#101828", capsize=4, label="Trung bình · CI 95%" if x == 0 else None)
+            labels.append(f"{len(runs)} lượt {'chính' if x == 0 else 'bổ sung'}\n"
+                          f"run {runs['run'].min()}–{runs['run'].max()}")
+        ax.axhline(rows["theory_loss"].iloc[0] * 100, color="#ba5520", linewidth=1.5,
+                   label="Lý thuyết")
+        ax.axhline(1, color="#344054", linestyle="--", linewidth=1, label="Ngưỡng 1%")
+        ax.set_title(f"b = {b:g}, K = {rows['K'].iloc[0]}", loc="left")
+        _decorate(ax, "", "Mất gói (%)" if b == 1.5 else "")
+        ax.set_xticks((0, 1), labels)
+        ax.set_xlim(-0.5, 1.5)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=4, frameon=False)
+    fig.suptitle("E5 · Kiểm tra bổ sung bằng các lượt độc lập tại ρ = 0.8, τ = 100",
+                 fontsize=14, fontweight="semibold")
+    _save(fig, out_dir, "e5_diagnostic.png")
+
+
 def plot_all(agg: pd.DataFrame, raw_dir: str | Path, out_dir: str | Path) -> None:
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -136,6 +170,9 @@ def plot_all(agg: pd.DataFrame, raw_dir: str | Path, out_dir: str | Path) -> Non
         _plot_trace(raw_dir, out_dir, int(groups["E4"]["K"].iloc[0]))
     if "E5" in groups:
         _plot_min_buffer(groups["E5"], out_dir)
+        paths = [raw_dir / "E5.csv", raw_dir / "E5_diagnostic.csv"]
+        if all(path.exists() for path in paths):
+            _plot_min_buffer_diagnostic(paths, out_dir)
 
 
 if __name__ == "__main__":
