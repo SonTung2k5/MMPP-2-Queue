@@ -38,7 +38,12 @@ def test_compare_ok_and_fail():
 
 
 def test_compare_skips_rare_loss():
+    rows = compare(pd.DataFrame([make_row(rho=0.3)]))
+    assert rows.loc[0, "ok_loss"] is None
+
+
+def test_compare_fails_missing_loss():
     zero = make_row()
     zero["loss_mean"] = 0.0
-    rows = compare(pd.DataFrame([zero, make_row(rho=0.3)]))
-    assert rows["ok_loss"].tolist() == [None, None]
+    rows = compare(pd.DataFrame([zero]))
+    assert rows.loc[0, "ok_loss"] is False

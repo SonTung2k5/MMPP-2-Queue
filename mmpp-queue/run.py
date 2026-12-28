@@ -22,6 +22,7 @@ RAW_DIR = RESULTS / "raw"
 NAMES = ("E0", "E1", "E2", "E3", "E4", "E5")
 LOADS = (0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1.1)
 BURSTINESS = (1, 1.5, 2)
+E2_CAPACITIES = (5, 10, 20, 50, 100, 200, 500, 700, 1000)
 FIELDS = ("rho", "b", "tau", "K", "run", "sent", "dropped", "received",
           "loss", "mean_delay_s", "mean_nq", "goodput_mbps")
 INTEGER_FIELDS = {"K", "run", "sent", "dropped", "received"}
@@ -34,7 +35,7 @@ def sweep_points(name: str) -> list[dict]:
     elif name == "E1":
         settings = product(LOADS, BURSTINESS[1:], (100,), (20,))
     elif name == "E2":
-        settings = product((0.8,), BURSTINESS, (100,), (5, 10, 20, 50, 100))
+        settings = product((0.8,), BURSTINESS, (100,), E2_CAPACITIES)
     elif name == "E3":
         settings = product((0.8,), (2,), (1, 10, 100, 1000), (20,))
     elif name == "E4":

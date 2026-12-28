@@ -56,7 +56,9 @@ def _sweep_figure(frame, out_dir, filename, title, x, xlabel,
         _plot_metric(ax, frame, x, metric, show_theory_label=(i == 0))
         _decorate(ax, xlabel, METRICS[metric][2])
         ax.set_xscale(xscale)
-        ax.set_xticks(sorted(frame[x].unique()), [f"{v:g}" for v in sorted(frame[x].unique())])
+        ticks = sorted(frame[x].unique())
+        # Large capacities sit close together on the log axis.
+        ax.set_xticks(ticks, [f"{v:g}" for v in ticks], rotation=45 if len(ticks) > 7 else 0)
         if metric == "loss" and loss_symlog:
             ax.set_yscale("symlog", linthresh=0.001)
         ax.set_ylim(bottom=0)

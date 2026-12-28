@@ -46,7 +46,7 @@ def compare(agg: pd.DataFrame) -> pd.DataFrame:
         err_T = abs(row.delay_mean - expected.T) / expected.T
         err_nq = abs(row.nq_mean - expected.Nq) / expected.Nq if expected.Nq > 0 else np.nan
         ok_loss = None
-        if expected.loss >= LOSS_CUTOFF and row.loss_mean > 0:
+        if expected.loss >= LOSS_CUTOFF:
             ok_loss = bool(err_loss <= RELATIVE_TOLERANCE)
         calculations.append({
             "theory_loss": expected.loss, "theory_T": expected.T, "theory_Nq": expected.Nq,
