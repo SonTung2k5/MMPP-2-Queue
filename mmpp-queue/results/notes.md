@@ -4,10 +4,18 @@ Dữ liệu chính chạy bằng ns-3.47 trên Ubuntu 22.04, với seed gốc 1.
 Mỗi lượt phát 1.000.000 gói và bỏ 100.000 gói đầu. E0, E1, E2, E3
 và E5 dùng `run=0..9`. E4 dùng `run=0` để lấy trace.
 
-E0 đạt ở cả 7 mức tải. Sai số tương đối lớn nhất ở E0 là 0.203% cho trễ và 0.772% cho mất gói trong các hàng có đánh giá mất gói.
-Toàn bộ 57 cấu hình đạt cờ sai số trễ, lệch lớn nhất 2,42% (E2, b = 2, K = 1000).
+E0 đạt ở cả 13 mức tải. Sai số tương đối lớn nhất ở E0 là 0.203% cho trễ và 0.772% cho mất gói trong các hàng có đánh giá mất gói.
+Toàn bộ 75 cấu hình đạt cờ sai số trễ, lệch lớn nhất 2,42% (E2, b = 2, K = 1000).
 Có ba hàng `ok_loss=False`, đều ở b = 2, ρ = 0,8, τ = 100: E2 tại K = 500
 và K = 700, E5 tại K = 433.
+
+## E0 và E1 ở tải quá mức
+
+E0 và E1 quét ρ từ 0,3 đến 1,7. Ở E1, mọi cấu hình đạt cả hai tiêu chí
+có đánh giá; sai số lớn nhất là 0,689% cho trễ và 0,672% cho mất gói.
+Tại ρ = 1,7, mất gói là 41,16% (b = 1), 43,97% (b = 1,5) và 65,70% (b = 2).
+Trễ của b = 2 thấp hơn Poisson từ ρ = 1,4, và của b = 1,5 thấp hơn từ
+ρ = 1,1, vì trễ chỉ tính trên gói được nhận.
 
 ## E2 với dung lượng lớn
 

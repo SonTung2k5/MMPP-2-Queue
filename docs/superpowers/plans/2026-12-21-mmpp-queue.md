@@ -113,9 +113,9 @@ Task 1–6 đã thực hiện trên Ubuntu 22.04 với ns-3.47. Ubuntu đã có 
   - `run_point(point: dict, run: int, n_packets: int = 1_000_000, trace: str | None = None) -> dict`
   - `run_sweep(name: str, jobs: int = os.cpu_count()) -> None`: chạy 10 lần mỗi điểm song song, thêm cột `name`, ghi `results/raw/<name>.csv`; E4 chạy một lần (`run=0`) cho mỗi b và ghi thêm `results/raw/E4_b<b>.trace.csv`.
   - Lệnh `python run.py E0|E1|E2|E3|E4|E5`. Lệnh `all` được thêm ở Task 5.
-- Định nghĩa điểm (tất cả `tau = 100` nếu bảng spec không quét τ): E0 là ρ ∈ {0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1.1}, b = 1, K = 20. E1 cùng dải ρ, K = 20, b ∈ {1.5, 2} (dữ liệu b = 1 lấy từ E0 vì cấu hình trùng). E2 là ρ = 0.8, K ∈ {5, 10, 20, 50, 100, 200, 500, 700, 1000}, b ∈ {1, 1.5, 2}. E3 là ρ = 0.8, K = 20, b = 2, τ ∈ {1, 10, 100, 1000}. E4 là ρ = 0.8, K = 20, b ∈ {1, 2}. E5 là ρ = 0.8, b ∈ {1, 1.5, 2}, K = `min_buffer(0.8, b, 100)`.
+- Định nghĩa điểm (tất cả `tau = 100` nếu bảng spec không quét τ): E0 là ρ ∈ {0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7}, b = 1, K = 20. E1 cùng dải ρ, K = 20, b ∈ {1.5, 2} (dữ liệu b = 1 lấy từ E0 vì cấu hình trùng). E2 là ρ = 0.8, K ∈ {5, 10, 20, 50, 100, 200, 500, 700, 1000}, b ∈ {1, 1.5, 2}. E3 là ρ = 0.8, K = 20, b = 2, τ ∈ {1, 10, 100, 1000}. E4 là ρ = 0.8, K = 20, b ∈ {1, 2}. E5 là ρ = 0.8, b ∈ {1, 1.5, 2}, K = `min_buffer(0.8, b, 100)`.
 
-- [x] **Step 1: Viết test thất bại** trong `test_run.py`: `test_sweep_sizes` (E0 7 điểm, E1 14, E2 27, E3 4, E4 2, E5 3); `test_e0_all_poisson` (mọi `b == 1`); `test_e5_uses_theory` (K của mỗi điểm bằng `min_buffer(0.8, b, 100)`); `test_parse_output` với dòng mẫu `0.8,1.5,100,20,3,900000,2100,897900,0.002333,0.0041,1.7,6.9` cho `loss == 0.002333` và `K == 20`.
+- [x] **Step 1: Viết test thất bại** trong `test_run.py`: `test_sweep_sizes` (E0 13 điểm, E1 26, E2 27, E3 4, E4 2, E5 3); `test_e0_all_poisson` (mọi `b == 1`); `test_e5_uses_theory` (K của mỗi điểm bằng `min_buffer(0.8, b, 100)`); `test_parse_output` với dòng mẫu `0.8,1.5,100,20,3,900000,2100,897900,0.002333,0.0041,1.7,6.9` cho `loss == 0.002333` và `K == 20`.
 - [x] **Step 2: Chạy** `pytest mmpp-queue/test_run.py -v`. Mong đợi: FAIL.
 - [x] **Step 3: Cài đặt** các hàm trên. `run_point` đặt `RngRun` bằng `--run`, gọi `./ns3 run` hoặc binary đã build trong `$NS3_DIR`, và chép `ns3/mmpp-queue.cc` vào `$NS3_DIR/scratch` trước khi build.
 - [x] **Step 4: Chạy lại** test. Mong đợi: PASS.
@@ -155,7 +155,7 @@ Task 1–6 đã thực hiện trên Ubuntu 22.04 với ns-3.47. Ubuntu đã có 
 - Consumes: toàn bộ task trước.
 
 - [x] **Step 1: Chạy cổng E0.** `python mmpp-queue/run.py E0`, rồi `python mmpp-queue/analyze.py`. Mong đợi: mọi hàng E0 có `ok_T == True` và `ok_loss` là `True` hoặc `None`. Nếu không, quay lại Task 3.
-- [x] **Step 2: Chạy** `python mmpp-queue/run.py all` (tổng cộng 552 lần chạy; thời gian chưa đo, đo ở lần chạy E4 và E0 rồi ước lượng trước khi chạy hết, báo người dùng). Mong đợi: có `results/raw/E0..E5.csv`, `results/summary.csv`, sáu hình.
+- [x] **Step 2: Chạy** `python mmpp-queue/run.py all` (tổng cộng 732 lần chạy; thời gian chưa đo, đo ở lần chạy E4 và E0 rồi ước lượng trước khi chạy hết, báo người dùng). Mong đợi: có `results/raw/E0..E5.csv`, `results/summary.csv`, sáu hình.
 - [x] **Step 3: Rà `summary.csv`.** Liệt kê hàng có `ok_T` hoặc `ok_loss` bằng `False`. Với mỗi hàng, ghi nguyên nhân (nhiễu thống kê, mất gói quá hiếm, hay lỗi mô hình) vào `results/notes.md`; lỗi mô hình thì sửa và chạy lại phần liên quan. Nhớ rằng khoảng tin cậy 95% làm khoảng 5% điểm nằm ngoài do ngẫu nhiên.
 - [x] **Step 4: Xác nhận tái lập.** Chạy lại `python mmpp-queue/run.py E4`; mong đợi file CSV giống hệt lần trước. Cập nhật `README.md`.
 - [x] **Step 5: Commit** `results: add experiment data, figures, summary` (kiểm tra kích thước thư mục `results/` trước khi `git add`; nếu trace lớn hơn vài MB thì báo người dùng).

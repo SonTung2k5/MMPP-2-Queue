@@ -203,7 +203,9 @@ Hãy mở hình trong [results/figures](../mmpp-queue/results/figures/) và tự
 Bùng nổ không phải lúc nào cũng làm tăng trễ. Trễ chỉ tính trên gói **được nhận**. Với b = 1,5,
 khoảng 33% gói được nhận đến trong pha thấp, lúc hàng ngắn (trễ 3,8 ms); phần còn lại chịu
 12,9 ms. Trung bình ra 9,9 ms. Poisson quá tải thì hàng gần đầy suốt. Đổi lại, b = 1,5 mất 24%
-gói so với 10,5%.
+gói so với 10,5%. Với b = 2, đường trễ cắt xuống dưới Poisson muộn hơn, từ ρ = 1,4: tại ρ = 1,7 là
+14,2 ms so với 14,9 ms, nhưng mất 66% so với 41%. Hàng cạn trong pha im lặng, nên các gói đến lúc
+hàng đang đầy lên lại chờ ngắn hơn.
 
 **2. E5, b = 2, K = 433 không đạt: lệch 9,75%.**
 Với buffer lớn, gói chỉ mất trong những đợt dài hiếm gặp, và các gói mất dính chùm với nhau. Một

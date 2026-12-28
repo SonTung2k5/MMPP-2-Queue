@@ -4,7 +4,7 @@ from theory import min_buffer
 
 def test_sweep_sizes():
     sizes = [len(sweep_points(f"E{i}")) for i in range(6)]
-    assert sizes == [7, 14, 27, 4, 2, 3]
+    assert sizes == [13, 26, 27, 4, 2, 3]
 
 
 def test_e0_all_poisson():

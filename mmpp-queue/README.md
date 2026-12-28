@@ -114,7 +114,7 @@ python mmpp-queue/run.py E0 --jobs 8
 python mmpp-queue/analyze.py
 ```
 
-Mở `mmpp-queue/results/summary.csv`. E0 đạt khi cả bảy hàng có
+Mở `mmpp-queue/results/summary.csv`. E0 đạt khi cả 13 hàng có
 `ok_T=True` và các ô `ok_loss` là `True` hoặc để trống. Sau khi E0
 đạt, có thể chạy từng thí nghiệm bằng cách thay `E0` trong lệnh trên.
 
@@ -129,7 +129,7 @@ Mở `mmpp-queue/results/summary.csv`. E0 đạt khi cả bảy hàng có
 
 Chạy lại trọn bộ từ đầu bằng một lệnh. Lệnh kiểm tra E0 trước khi
 chuyển sang E1–E5. Với ns-3.47, mỗi cấu hình định lượng có 10 lần
-lặp, tổng cộng 552 lượt kể cả hai trace E4.
+lặp, tổng cộng 732 lượt kể cả hai trace E4.
 
 ```bash
 python mmpp-queue/run.py all --jobs 8

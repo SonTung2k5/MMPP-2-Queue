@@ -15,8 +15,9 @@ Cập nhật ngày 28.12.2026, branch `main` (đã merge `codex/mmpp-queue`).
 
 - Task 1–6 đã làm: code, dữ liệu thô E0–E5, sáu đồ thị chính và `e5_diagnostic.png`.
 - Task 7 (quyển báo cáo) chưa làm.
+- E0 và E1 quét ρ đến 1,7 (thêm 1,2–1,7); mọi tải mới đều đạt tiêu chí.
 - E2 đã chạy lại với K ∈ {5, 10, 20, 50, 100, 200, 500, 700, 1000}. Kiểm tra loss đã sửa: mất 0 gói khi lý thuyết ≥ 0,1% cho `ok_loss=False`.
-- Theo `notes.md`: trễ đạt 57/57 cấu hình. Mất gói có ba điểm không đạt với 10 lượt, đều ở b = 2: E2 tại K = 500, 700 và E5 tại K = 433. Cả ba còn dưới 5% với 50 lượt độc lập. Khoảng tin cậy tại K = 433 vẫn cắt qua 1%, nên chưa xác nhận được ngưỡng mất gói này bằng mô phỏng.
+- Theo `notes.md`: trễ đạt 75/75 cấu hình. Mất gói có ba điểm không đạt với 10 lượt, đều ở b = 2: E2 tại K = 500, 700 và E5 tại K = 433. Cả ba còn dưới 5% với 50 lượt độc lập. Khoảng tin cậy tại K = 433 vẫn cắt qua 1%, nên chưa xác nhận được ngưỡng mất gói này bằng mô phỏng.
 - Rà soát tiến độ của nhóm: `docs/Review/REVIEW_1.0.md` và `.docx`.
 
 ## Việc còn lại
@@ -27,7 +28,7 @@ Cập nhật ngày 28.12.2026, branch `main` (đã merge `codex/mmpp-queue`).
 ## Môi trường
 
 - Máy Ubuntu 22.04: ns-3.47 ở `~/ns-3.47`, venv ở `~/.venvs/mmpp`. Bản cũ ở `/tmp` mất sau khi khởi động lại.
-- Trên máy này, `run.py all --jobs 8` (552 lượt) mất 98 giây và cho CSV, hình trùng từng byte khi chạy lại; `hello-simulator` chạy được.
+- Trên máy này, `run.py all --jobs 8` (732 lượt) mất 119 giây và cho CSV, hình trùng từng byte khi chạy lại; `hello-simulator` chạy được.
 - Máy Windows của chủ repo (`D:\CSKTM`) chưa có Ubuntu WSL2 và Python chưa cài `pytest`. Trên máy này chưa chạy lại test hay ns-3.
 
 ## Lưu ý khi làm
